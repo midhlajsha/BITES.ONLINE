@@ -235,10 +235,15 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`=================================================`);
-  console.log(`🚀 AURA E-Commerce Server running on port ${PORT}`);
-  console.log(`🌐 Web App: http://localhost:${PORT}`);
-  console.log(`📡 API URL: http://localhost:${PORT}/api/products`);
-  console.log(`=================================================`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`=================================================`);
+    console.log(`🚀 BITESS E-Commerce Server running on port ${PORT}`);
+    console.log(`🌐 Web App: http://localhost:${PORT}`);
+    console.log(`📡 API URL: http://localhost:${PORT}/api/products`);
+    console.log(`=================================================`);
+  });
+}
+
+module.exports = app;
+

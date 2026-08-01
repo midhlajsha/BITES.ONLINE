@@ -1,10 +1,13 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+const isServerless = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME;
+const baseDir = isServerless ? os.tmpdir() : __dirname;
 
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
-const ORDERS_FILE = path.join(__dirname, 'orders.json');
-const CART_FILE = path.join(__dirname, 'cart.json');
-const WISHLIST_FILE = path.join(__dirname, 'wishlist.json');
+const ORDERS_FILE = path.join(baseDir, 'orders.json');
+const CART_FILE = path.join(baseDir, 'cart.json');
+const WISHLIST_FILE = path.join(baseDir, 'wishlist.json');
 
 // Ensure database files exist
 function initDB() {
